@@ -1,0 +1,54 @@
+# ===== Keil 编译产物 =====
+*.o
+*.d
+*.crf
+*.axf
+*.lib
+*.dep
+*.lnp
+*.sct
+*.map
+*.htm
+*.lst
+*.build_log.htm
+*.uvguix.*
+*.uvguix
+
+# ===== Keil 输出目录 =====
+F103屏幕板_LVGL环境网关/OBJ/
+F407采集控制_FreeRTOS/Objects/
+F407采集控制_FreeRTOS/Listings/
+F407采集控制_FreeRTOS/DebugConfig/
+F103屏幕板_LVGL环境网关/USER/DebugConfig/
+
+# ===== 编译日志/临时脚本 =====
+*.log
+F103屏幕板_LVGL环境网关/USER/build_*.txt
+F103屏幕板_LVGL环境网关/USER/patch_uvproj.py
+PC模拟器_lvgl_pc_sim/build_log.txt
+PC模拟器_lvgl_pc_sim/build_out.log
+PC模拟器_lvgl_pc_sim/cfg_log.txt
+
+# ===== PC 模拟器构建缓存与依赖下载 =====
+PC模拟器_lvgl_pc_sim/build/
+PC模拟器_lvgl_pc_sim/_dl/
+PC模拟器_lvgl_pc_sim/.git/
+PC模拟器_lvgl_pc_sim/.gitmodules
+
+# ===== 系统/编辑器文件 =====
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+*.code-workspace
+
+# ===== 运行产生的数据 =====
+*.csv
+*.bin.tmp
+
+# ===== 备份文件 =====
+*.bak
+*.collectbak
+*.collect2bak
+*.finalbak
+*~
