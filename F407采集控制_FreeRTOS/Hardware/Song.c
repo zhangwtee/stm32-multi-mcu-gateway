@@ -3,7 +3,7 @@
 #include "GatewayCfg.h"
 #include "Song.h"
 
-/* 无源蜂鸣器：PB6(TIM4_CH1)，PWM 方波 50% 占空比，频率 = 1MHz/(ARR+1) */
+/* 无源蜂鸣器：PA8(TIM1_CH1)；实物为外接蜂鸣器接 PA8（原理图原设计经 Q1 驱动 BUZZER1）；PWM 50%，频率 = 1MHz/(ARR+1) */
 #define NOTE_NUM 9
 
 static const uint16_t s_noteHz[NOTE_NUM] = {
@@ -50,7 +50,7 @@ void Song_Init(void)
 	TIM_OCInitTypeDef oc;
 
 	RCC_AHB1PeriphClockCmd(SONG_RCC, ENABLE);
-	RCC_APB1PeriphClockCmd(SONG_TIM_RCC, ENABLE);
+	RCC_APB2PeriphClockCmd(SONG_TIM_RCC, ENABLE);	/* TIM1 在 APB2 */
 
 	GPIO_PinAFConfig(SONG_PORT, SONG_PIN_SRC, SONG_AF);
 	gpio.GPIO_Pin = SONG_PIN;
@@ -75,6 +75,7 @@ void Song_Init(void)
 	TIM_OC1Init(SONG_TIM, &oc);
 	TIM_OC1PreloadConfig(SONG_TIM, TIM_OCPreload_Enable);
 	TIM_ARRPreloadConfig(SONG_TIM, ENABLE);
+	TIM_CtrlPWMOutputs(SONG_TIM, ENABLE);		/* 高级定时器 TIM1 必须开 MOE 才有输出 */
 	TIM_Cmd(SONG_TIM, ENABLE);
 }
 

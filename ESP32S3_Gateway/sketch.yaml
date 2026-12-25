@@ -1,0 +1,3 @@
+# 给 Arduino IDE / arduino-cli 固定的板卡配置（ESP32-S3-N16R8）
+# 关键点：原生 USB 口要输出 Serial 日志，必须打开 CDC On Boot 并使用 Hardware CDC。
+default_fqbn: esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi

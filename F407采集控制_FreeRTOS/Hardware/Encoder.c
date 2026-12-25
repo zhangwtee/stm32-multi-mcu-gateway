@@ -4,7 +4,7 @@
 #include "GatewayCfg.h"
 #include "Encoder.h"
 
-/* 江协旋转编码器模块：A=PE1，B=PE2，两相下降沿中断，读另一相电平判方向 */
+/* 旋转编码器模块（KEY/S1/S2）：S1(A)=PE1，S2(B)=PE2，两相下降沿中断，读另一相电平判方向 */
 volatile int16_t g_encCount;
 
 void Enc_Init(void)

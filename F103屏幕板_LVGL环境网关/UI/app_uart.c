@@ -226,6 +226,7 @@ void app_uart_poll(void)
         if (c == '$') {
             s_in = true;
             s_len = 0;
+            s_buf[s_len++] = '$';   /* 保留帧头：handle_frame/parse_* 都按 "$ACK"/"$TIME,"… 匹配 */
         } else if (c == '*' && s_in) {
             s_buf[s_len] = '\0';
             s_in = false;

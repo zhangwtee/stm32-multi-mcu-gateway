@@ -11,7 +11,7 @@
 
 - 采集：光敏电阻（光照 %）、MPU6050（倾角，相对上电姿态）、DHT11（温度 0.1℃ / 湿度 %）。
 - 本地输出：OLED 三页（主页 / 姿态 / 参数），短按 KEY 进选页、旋转编码器切页，正常模式旋转调报警温度阈值。
-- 控制：高温或倾斜超阈报警驱动无源蜂鸣器；长按 KEY 1s 切换静音。
+- 控制：高温或倾斜超阈报警驱动外接无源蜂鸣器（PA8/TIM1_CH1，经板图 Q1 驱动路径；实物 BUZZER1 未焊）；长按 KEY 1s 切换静音。
 - 通信：USART1（PA9=TX、PA10=RX）与 F103 交换 `$HELLO/$ACK/$ENV/$MUTE`。
 - 参数掉电保存：内部 Flash 双扇区轮换，报警阈值和静音状态上电恢复。
 - 当前状态：MPU6050、DHT11 已实测正常；光敏未接时上报光照 100%。
@@ -19,7 +19,7 @@
 ### ESP32-S3 网络协处理器（Arduino）
 
 源码：`ESP32S3_Gateway/ESP32S3_Gateway.ino`（本仓库内）。
-烧录口：板子右侧 CH340C，核心版本 `esp32:esp32@3.3.10-cn`，依赖 ArduinoJson 7.x。
+烧录/调试：当前用原生 USB（`USB Mode=Hardware CDC and JTAG`、`USB CDC On Boot=Enabled`，日志也从该口出，`sketch.yaml` 已固定）；右侧 CH340C 也可烧录，但需把 `USB CDC On Boot` 改 Disabled，`Serial` 才走 UART0。核心版本 `esp32:esp32@3.3.12`，依赖 ArduinoJson 7.x。
 
 - WiFi 连路由，SNTP 对时（ntp.aliyun.com）。WiFi 名称/密码与目标城市经纬度已脱敏，烧录前在 `ESP32S3_Gateway.ino` 用户配置区自行填写。
 - Open-Meteo 拉当前天气（温度/湿度/天气码/日出日落）和未来 4 天预报；空气质量 API 拉 us_aqi。
@@ -51,8 +51,8 @@
 
 | 连接 | 引脚 |
 |---|---|
-| F407 ↔ F103 | F407 PA9(TX) ↔ F103 PA2(RX)，F407 PA10(RX) ↔ F103 PA3(TX) |
-| F103 ↔ S3 | F103 PB10(TX) ↔ S3 RX，F103 PB11(RX) ↔ S3 TX |
+| F407 ↔ F103 | F407 PA9(TX) ↔ F103 PA3(RX)，F407 PA10(RX) ↔ F103 PA2(TX) |
+| F103 ↔ S3 | F103 PB10(TX) ↔ S3 GPIO18(RX)，F103 PB11(RX) ↔ S3 GPIO17(TX) |
 | 电源 | 三板共地 |
 
 注意交叉接 TX/RX，波特率统一 9600 8N1。
@@ -72,7 +72,7 @@
 |---|---|---|
 | F103 | `F103屏幕板_LVGL环境网关/OBJ/LCD.hex` | 板载 CH340K（USART1） |
 | F407 | `F407采集控制_FreeRTOS/Objects/Project.hex` | 板载下载口 |
-| S3 | `ESP32S3_Gateway/ESP32S3_Gateway.ino` | Arduino IDE，右侧 CH340C |
+| S3 | `ESP32S3_Gateway/ESP32S3_Gateway.ino` | Arduino IDE；`sketch.yaml` 已固定原生 USB 的 CDC 选项（日志在该口）；若改用右侧 CH340C，需把 `USB CDC On Boot` 改 Disabled |
 | SD 卡 | `F103屏幕板_LVGL环境网关/SD卡资源/BG.BIN`、`bgnight.bin` 拷到卡根目录 | 读卡器 |
 
 背景图文件名注意：F103 用小写 `S:bg.bin` / `S:bgnight.bin` 读取，FATFS 短名大小写无关，拷贝时保持这两个名字即可。
@@ -95,7 +95,7 @@
 ├── 界面素材/                   背景插画原图（生成 BG.BIN 的素材）
 ├── 资料/                       F103 蓝板、TFT 屏参考资料与例程
 ├── 通信协议_F407_F103.md       协议定义
+├── F407接线图.png              现行固件接线图（外接蜂鸣器接 PA8）
 ├── _归档/                      历史编译日志、代码备份、界面截图（按原路径展平命名）
 └── README.md                   本文件
 ```
-

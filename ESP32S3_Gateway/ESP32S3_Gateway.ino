@@ -1,7 +1,14 @@
 /*
  * ESP32-S3 环境网关 - 握手版 v2.0
  * ---------------------------------------------------------------
- * 板子：ESP32-S3-N16R8（烧录用右侧 CH340C 口）
+ * 板子：ESP32-S3-N16R8（16MB Flash + 8MB OPI PSRAM）
+ * 烧录/调试：Arduino IDE 板卡选项（sketch.yaml 已固定 FQBN）：
+ *   USB Mode = Hardware CDC and JTAG
+ *   USB CDC On Boot = Enabled
+ *   Flash Size = 16MB (128Mb)，PSRAM = OPI PSRAM
+ *   原生 USB 口对应 "USB 串行设备 (COMx)"，本工程 Serial 日志直接从这个口出来；
+ *   若改用右侧 CH340C 口：需把 USB CDC On Boot 改回 Disabled（Serial 才走 UART0），
+ *   或把日志改发 Serial0；否则 CH340C 口看不到应用日志。
  * 功能：握手确认 -> WiFi/SNTP/天气/AQI -> UART 发帧给 F103ZET6
  *       同局域网浏览器访问 S3 的 IP 看真实数据；STA 连不上时开 AP 兜底
  *
@@ -23,9 +30,10 @@
  *   $WIFI,状态,IP*
  *   $FORECAST,码,高,低,码,高,低,...*   未来 4 天预报（今天之后）
  *
- * 接线：ESP32 GPIO17(TX) -> F103 PA10(USART1 RX)
- *       ESP32 GPIO18(RX) <- F103 PA9 (USART1 TX)   握手需要这根线
- *       两边必须共地，电平都是 3.3V
+ * 接线：ESP32 GPIO17(TX) -> F103 PB11(USART3 RX)
+ *       ESP32 GPIO18(RX) <- F103 PB10(USART3 TX)   握手需要这两根线
+ *       两边必须共地，电平都是 3.3V，9600 8N1
+ *       注意：F103 的 PA9/PA10 是 USART1（板载 CH340K 烧录调试口），不要接 S3
  * ---------------------------------------------------------------
  */
 
